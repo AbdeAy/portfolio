@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdellah — AI-Powered Web Builder</title>
+  <meta name="description" content="Abdellah builds modern, fast, and responsive websites using Artificial Intelligence. Explore featured projects including Winoncar.ma and Para Aswab." />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Abdellah — AI-Powered Web Builder" />
+  <meta property="og:description" content="Building modern, fast, and responsive websites powered by AI-assisted workflows." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Background Effects Layer -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+    <div class="orb orb-indigo"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-violet"></div>
+    <div class="cursor-spotlight" id="cursorSpotlight"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="logo" aria-label="Abdellah home">
+        <span>Abdellah</span><span class="logo-dot">.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/AbdeAy" target="_blank" rel="noopener noreferrer" class="btn-github magnetic">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <a href="https://github.com/AbdeAy" target="_blank" rel="noopener noreferrer" class="mobile-link mobile-github">
+        <span>GitHub Profile</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7M7 7h10v10"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Introduction">
+      <div class="container hero-container">
+        <!-- Floating Profile Avatar with Animated Gradient Ring -->
+        <div class="avatar-wrapper hero-anim" style="--delay: 0.05s">
+          <div class="avatar-glow" aria-hidden="true"></div>
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <img
+                src="profile.PNG"
+                alt="Abdellah — AI-Powered Web Builder"
+                class="avatar-img"
+                id="profileImg"
+                loading="eager"
+                decoding="async"
+              />
+              <div class="avatar-fallback" id="avatarFallback" aria-hidden="true">A</div>
+            </div>
+          </div>
+          <div class="avatar-chip" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"/>
+            </svg>
+            <span>AI Builder</span>
+          </div>
+        </div>
+
+        <!-- Animated Availability Badge -->
+        <div class="badge-pill hero-anim" style="--delay: 0.14s">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Available for AI Web Projects</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="hero-title hero-anim" style="--delay: 0.22s">
+          Hi, I'm <span class="text-gradient">Abdellah</span>.<br />
+          I build modern websites with <span class="text-gradient-alt">AI</span>.
+        </h1>
+
+        <!-- Value Proposition -->
+        <p class="hero-subtitle hero-anim" style="--delay: 0.30s">
+          AI-Powered Web Builder crafting ultra-fast, responsive, and high-converting digital experiences for businesses and startups—from concept to launch in record time.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-cta hero-anim" style="--delay: 0.38s">
+          <a href="#projects" class="btn btn-primary magnetic">
+            <span>View My Work</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn-secondary magnetic">
+            <span>Contact Me</span>
+          </a>
+        </div>
+
+        <!-- Subtle Hero Metrics -->
+        <div class="hero-meta hero-anim" style="--delay: 0.46s">
+          <div class="meta-item">
+            <span class="meta-label">Speed</span>
+            <span class="meta-value">Rapid AI Launch</span>
+          </div>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <div class="meta-item">
+            <span class="meta-label">Design</span>
+            <span class="meta-value">100% Responsive</span>
+          </div>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <div class="meta-item">
+            <span class="meta-label">Focus</span>
+            <span class="meta-value">Clean &amp; Modern UI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Cue -->
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-cue-mouse"><span class="scroll-cue-wheel"></span></span>
+      </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / About</span>
+          <h2 class="section-title">Turning ideas into clean web experiences, faster.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-main tilt-card reveal" style="--stagger: 0.05s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <p class="about-lead">
+              I combine modern web craftsmanship with <strong>AI-assisted workflows</strong> to design, build, and launch clean, fast-loading websites for businesses, brands, and startups—without unnecessary bloat or slow turnaround times.
+            </p>
+            <p class="about-body">
+              Whether it's a streamlined booking platform or a polished e-commerce storefront, every interface is engineered for clarity, smooth interactions, and effortless browsing across mobile, tablet, and desktop.
+            </p>
+
+            <div class="skills-group" aria-label="Core capabilities">
+              <span class="skill-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"/>
+                </svg>
+                AI Web Development
+              </span>
+              <span class="skill-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+                </svg>
+                Responsive UI/UX
+              </span>
+              <span class="skill-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                E-Commerce
+              </span>
+              <span class="skill-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                Booking Platforms
+              </span>
+            </div>
+          </div>
+
+          <div class="about-pillars">
+            <div class="glass-card pillar-card tilt-card reveal" style="--stagger: 0.12s">
+              <div class="card-glow" aria-hidden="true"></div>
+              <div class="pillar-icon icon-indigo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <h3>Fast Delivery</h3>
+              <p>AI-accelerated prototyping and build cycles take projects from idea to live URL swiftly.</p>
+            </div>
+
+            <div class="glass-card pillar-card tilt-card reveal" style="--stagger: 0.2s">
+              <div class="card-glow" aria-hidden="true"></div>
+              <div class="pillar-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+                </svg>
+              </div>
+              <h3>Thoughtful Detail</h3>
+              <p>Balanced typography, smooth motion, and intuitive user flows built to earn visitor trust.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / Featured Work</span>
+          <h2 class="section-title">Selected Projects</h2>
+          <p class="section-desc">Real-world websites designed for speed, clarity, and seamless customer journeys.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Winoncar.ma -->
+          <a href="https://winoncar.ma" target="_blank" rel="noopener noreferrer" class="glass-card project-card tilt-card reveal" style="--stagger: 0.06s" aria-label="Visit Winoncar.ma live site (opens in a new tab)">
+            <div class="card-glow" aria-hidden="true"></div>
+
+            <!-- Floating Browser Frame with Live Screenshot -->
+            <div class="mockup-stage stage-winoncar">
+              <div class="mockup-aura aura-indigo-cyan" aria-hidden="true"></div>
+              <div class="mockup-shadow" aria-hidden="true"></div>
+              <div class="mockup-float float-a">
+                <div class="mockup-frame mockup-winoncar">
+                  <div class="mockup-chrome" aria-hidden="true">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="url-bar">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  winoncar.ma
+                </span>
+                <span class="live-chip">LIVE</span>
+              </div>
+
+                  <div class="mockup-screenshot">
+                    <img
+                      src="./winoncar.png"
+                      alt="Winoncar.ma car rental booking platform screenshot"
+                      class="screenshot-img"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="mockup-holo-glare" aria-hidden="true"></div>
+                  <div class="mockup-sheen sheen-a" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-top">
+                <span class="project-category">Booking Platform</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3 class="project-title">Winoncar.ma</h3>
+              <p class="project-subtitle">Car Rental Booking Platform</p>
+              <p class="project-desc">
+                A modern website designed to simplify and speed up the car rental and reservation experience with clear vehicle browsing and a streamlined booking flow.
+              </p>
+              <div class="project-tags">
+                <span>AI-Built UI</span>
+                <span>Responsive</span>
+                <span>Fast Booking Flow</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-cta-btn">
+                  <span>Visit Live Site</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Project 2: Para Aswab -->
+          <a href="https://para-aswab.pages.dev/#accueil" target="_blank" rel="noopener noreferrer" class="glass-card project-card tilt-card reveal" style="--stagger: 0.16s" aria-label="Visit Para Aswab live site (opens in a new tab)">
+            <div class="card-glow" aria-hidden="true"></div>
+
+            <!-- Floating Browser Frame with Live Screenshot -->
+            <div class="mockup-stage stage-para">
+              <div class="mockup-aura aura-emerald-teal" aria-hidden="true"></div>
+              <div class="mockup-shadow shadow-b" aria-hidden="true"></div>
+              <div class="mockup-float float-b">
+                <div class="mockup-frame mockup-para">
+                  <div class="mockup-chrome" aria-hidden="true">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="url-bar">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  para-aswab.pages.dev
+                </span>
+                <span class="live-chip cyan-chip">STORE</span>
+              </div>
+
+                  <div class="mockup-screenshot">
+                    <img
+                      src="./para-aswab.png"
+                      alt="Para Aswab parapharmacy and skincare e-commerce store screenshot"
+                      class="screenshot-img"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="mockup-holo-glare" aria-hidden="true"></div>
+                  <div class="mockup-sheen sheen-b" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-top">
+                <span class="project-category">E-Commerce Store</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3 class="project-title">Para Aswab</h3>
+              <p class="project-subtitle">Parapharmacy &amp; Skincare Store</p>
+              <p class="project-desc">
+                An online store for selling parapharmacy and skincare products with clean product presentation, intuitive categories, and smooth navigation.
+              </p>
+              <div class="project-tags">
+                <span>E-Commerce</span>
+                <span>Product UI</span>
+                <span>Mobile First</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-cta-btn">
+                  <span>Visit Live Site</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="section-eyebrow">03 / Contact</span>
+          <h2 class="section-title">Let's build something <span class="text-gradient">great</span>.</h2>
+          <p class="section-desc">Need a fast, modern website for your business or startup? Reach out directly or copy any contact detail with one click.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Email -->
+          <div class="glass-card contact-card tilt-card reveal" style="--stagger: 0.04s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="contact-icon icon-indigo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>
+              </svg>
+            </div>
+            <div class="contact-meta">
+              <span class="contact-label">Email</span>
+              <a href="mailto:abdellah99.ahiyoud@gmail.com" class="contact-value">abdellah99.ahiyoud@gmail.com</a>
+            </div>
+            <div class="contact-actions">
+              <button class="icon-btn copy-btn" data-copy="abdellah99.ahiyoud@gmail.com" data-label="Email" aria-label="Copy email address" title="Copy email">
+                <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </button>
+              <a href="mailto:abdellah99.ahiyoud@gmail.com" class="icon-btn" aria-label="Send email" title="Open email client">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Phone / WhatsApp -->
+          <div class="glass-card contact-card tilt-card reveal" style="--stagger: 0.1s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="contact-icon icon-emerald" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="contact-meta">
+              <span class="contact-label">Phone / WhatsApp</span>
+              <a href="https://wa.me/212689499672" target="_blank" rel="noopener noreferrer" class="contact-value">+212689499672</a>
+            </div>
+            <div class="contact-actions">
+              <button class="icon-btn copy-btn" data-copy="+212689499672" data-label="Phone number" aria-label="Copy phone number" title="Copy phone number">
+                <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </button>
+              <a href="https://wa.me/212689499672" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Chat on WhatsApp" title="Open WhatsApp">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- GitHub -->
+          <div class="glass-card contact-card tilt-card reveal" style="--stagger: 0.16s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="contact-icon icon-zinc" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </div>
+            <div class="contact-meta">
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/AbdeAy" target="_blank" rel="noopener noreferrer" class="contact-value">github.com/AbdeAy</a>
+            </div>
+            <div class="contact-actions">
+              <button class="icon-btn copy-btn" data-copy="https://github.com/AbdeAy" data-label="GitHub link" aria-label="Copy GitHub URL" title="Copy GitHub URL">
+                <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </button>
+              <a href="https://github.com/AbdeAy" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Open GitHub profile" title="Open GitHub">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Instagram -->
+          <div class="glass-card contact-card tilt-card reveal" style="--stagger: 0.22s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="contact-icon icon-pink" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </div>
+            <div class="contact-meta">
+              <span class="contact-label">Instagram</span>
+              <a href="https://www.instagram.com/pableto.ng.prv?bqrl=Ym9rbW93N2huZXQ3&utm_source=qr" target="_blank" rel="noopener noreferrer" class="contact-value">@pableto.ng.prv</a>
+            </div>
+            <div class="contact-actions">
+              <button class="icon-btn copy-btn" data-copy="https://www.instagram.com/pableto.ng.prv?bqrl=Ym9rbW93N2huZXQ3&utm_source=qr" data-label="Instagram link" aria-label="Copy Instagram URL" title="Copy Instagram URL">
+                <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </button>
+              <a href="https://www.instagram.com/pableto.ng.prv?bqrl=Ym9rbW93N2huZXQ3&utm_source=qr" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Open Instagram profile" title="Open Instagram">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Abdellah. Built with AI.</p>
+      <a href="#top" class="back-to-top" aria-label="Back to top">
+        <span>Back to top</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toastMessage">Copied to clipboard</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
