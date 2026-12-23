@@ -338,4 +338,54 @@
       }
     });
   });
+
+  /* -----------------------------------------
+     10. Case Study Modal (Accessible Open / Close)
+     ----------------------------------------- */
+  let activeModal = null;
+  let lastTrigger = null;
+
+  const closeModal = () => {
+    if (!activeModal) return;
+    const modal = activeModal;
+    modal.classList.remove('is-open');
+    document.body.classList.remove('modal-open');
+    setTimeout(() => {
+      modal.hidden = true;
+    }, 260);
+    if (lastTrigger) lastTrigger.focus();
+    activeModal = null;
+    lastTrigger = null;
+  };
+
+  document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const target = document.getElementById(trigger.dataset.openModal);
+      if (!target) return;
+      lastTrigger = trigger;
+      activeModal = target;
+      target.hidden = false;
+      document.body.classList.add('modal-open');
+      requestAnimationFrame(() => {
+        target.classList.add('is-open');
+        const closeBtn = target.querySelector('[data-close-modal]');
+        if (closeBtn) closeBtn.focus();
+      });
+    });
+  });
+
+  document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    backdrop.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', closeModal);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeModal) {
+      closeModal();
+    }
+  });
 })();
