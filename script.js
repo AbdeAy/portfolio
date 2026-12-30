@@ -388,4 +388,56 @@
       closeModal();
     }
   });
+
+  /* -----------------------------------------
+     11. Project Preview Toggle Tabs (Main / Admin)
+     ----------------------------------------- */
+  document.querySelectorAll('.mockup-frame').forEach((frame) => {
+    const tabs = frame.querySelectorAll('.preview-tab[data-preview-target]');
+    if (!tabs.length) return;
+
+    const urlText = frame.querySelector('[data-url-text]');
+    const panes = frame.querySelectorAll('.preview-pane');
+
+    // Graceful fallback when an optional screenshot isn't present yet
+    panes.forEach((pane) => {
+      const fallbackId = pane.dataset.fallback;
+      if (!fallbackId) return;
+      const fallbackEl = document.getElementById(fallbackId);
+      const showFallback = () => {
+        pane.dataset.missing = 'true';
+        if (fallbackEl && pane.classList.contains('is-active')) {
+          fallbackEl.hidden = false;
+        }
+      };
+      pane.addEventListener('error', showFallback);
+      if (pane.complete && pane.naturalWidth === 0) showFallback();
+    });
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const targetId = tab.dataset.previewTarget;
+
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+
+        panes.forEach((pane) => {
+          const active = pane.id === targetId;
+          pane.classList.toggle('is-active', active);
+          const fallbackEl = pane.dataset.fallback ? document.getElementById(pane.dataset.fallback) : null;
+          if (fallbackEl) {
+            fallbackEl.hidden = !(active && pane.dataset.missing === 'true');
+          }
+        });
+
+        if (urlText && tab.dataset.previewUrl) {
+          urlText.textContent = tab.dataset.previewUrl;
+        }
+      });
+    });
+  });
 })();
